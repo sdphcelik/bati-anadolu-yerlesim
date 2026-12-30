@@ -427,7 +427,16 @@ if pleiades_df is not None and len(p_donem) > 0:
                 location=[r["latitude"], r["longitude"]],
                 popup=folium.Popup(popup_html, max_width=250),
                 tooltip=f"? {ad} (Konum belirsiz)",
-                icon=folium.Icon(color="lightgray", icon="question", prefix="fa"),
+                icon=folium.DivIcon(
+                    icon_size=(24, 24),
+                    icon_anchor=(12, 12),
+                    class_name="dis-kontrol-isareti",
+                    html=(
+                        '<div style="background:#6b7280; color:#fff; width:20px; height:20px; '
+                        'border:2px solid #fff; border-radius:50%; text-align:center; '
+                        'line-height:20px; font-size:13px; box-shadow:0 0 4px rgba(0,0,0,0.6);">?</div>'
+                    ),
+                ),
             ).add_to(fg_supheli)
         else:
             yuzdelik = int(round(r["yuzdelik"] * 100))
@@ -445,7 +454,16 @@ if pleiades_df is not None and len(p_donem) > 0:
                 location=[r["latitude"], r["longitude"]],
                 popup=folium.Popup(popup_html, max_width=250),
                 tooltip=f"★ {ad} (Göreli Uygunluk: %{skor_p_yuzde})",
-                icon=folium.Icon(color="darkblue", icon="star", prefix="fa"),
+                icon=folium.DivIcon(
+                    icon_size=(24, 24),
+                    icon_anchor=(12, 12),
+                    class_name="dis-kontrol-isareti",
+                    html=(
+                        '<div style="background:#1e3a8a; color:#fff; width:20px; height:20px; '
+                        'border:2px solid #fff; border-radius:50%; text-align:center; '
+                        'line-height:20px; font-size:13px; box-shadow:0 0 4px rgba(0,0,0,0.6);">★</div>'
+                    ),
+                ),
             ).add_to(fg_temiz)
 
     if n_temiz_donem > 0:
